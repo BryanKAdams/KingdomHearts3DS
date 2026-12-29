@@ -7,35 +7,46 @@
 **A native New Nintendo 3DS port by BryanKAdamsTV**  
 Bring your own PS2 disc image. Play from the HOME Menu.
 
-[**Download Windows Setup**](https://github.com/BryanKAdams/KingdomHearts3DS/releases/download/v0.9.0/KingdomHearts3DS-Setup-0.9.0-win64.zip) &nbsp; · &nbsp; [**Manual install ZIP**](https://github.com/BryanKAdams/KingdomHearts3DS/releases/download/v0.9.0/KingdomHearts3DS-0.9.0.zip) &nbsp; · &nbsp; [**Beta 0.9.0 & checksums**](https://github.com/BryanKAdams/KingdomHearts3DS/releases/tag/v0.9.0)
+[**Download Setup**](#install) &nbsp; · &nbsp; [**Manual install ZIP**](https://github.com/BryanKAdams/KingdomHearts3DS/releases/download/v0.9.1/KingdomHearts3DS-0.9.1.zip) &nbsp; · &nbsp; [**Beta 0.9.1 & checksums**](https://github.com/BryanKAdams/KingdomHearts3DS/releases/tag/v0.9.1)
 
 [Install](#install) &nbsp; · &nbsp; [Controls](docs/GUIDE.md#controls) &nbsp; · &nbsp; [3D and speed](#picture-and-performance) &nbsp; · &nbsp; [Saves](docs/GUIDE.md#saving-and-loading) &nbsp; · &nbsp; [Help](docs/GUIDE.md#troubleshooting) &nbsp; · &nbsp; [Changes](CHANGELOG.md)
 
 </div>
 
 > [!IMPORTANT]
-> **First installation only.** If you already have a KH1 test build, keep it. This beta uses the same title ID and has a lower version than 1.x. Don't uninstall a working copy or force a downgrade. Back up any existing `/3ds/kh1/mc0/` folder before testing.
+> **Updating from 0.9.0?** Install 0.9.1 over it. Leave the old version installed, and keep your ISO and saves where they are. Back up `/3ds/kh1/mc0/` first. If you have a 1.x test build, keep it. This beta has a lower version number and won't install over it cleanly.
+
+**New in 0.9.1:** Setup for Linux and macOS, steadier movie sound, a built-in repair for the Olympus Coliseum rooms in English-patched copies and an experimental 60 FPS option. [See all changes](CHANGELOG.md)
 
 ## What you need
 
 | | |
 | --- | --- |
 | **Console** | New Nintendo 3DS, New 3DS XL or New 2DS XL with custom firmware and FBI. The original 3DS, 3DS XL and 2DS are unsupported. |
-| **Game** | Your own Japanese PS2 *Kingdom Hearts Final Mix* disc (`SLPS_251.98`) as a plain `.iso`. [Certain English-patched copies](docs/GUIDE.md#your-disc-image) also work. |
+| **Game** | Your own Japanese PS2 *Kingdom Hearts Final Mix* disc (`SLPS_251.98`) as a plain `.iso`. [Certain English-patched copies](docs/GUIDE.md#your-disc-image) also work. The original North American game (`SLUS_203.70`) is not supported yet. |
 | **SD card** | FAT32, already used in your console, with at least 4 GB free. |
-| **Computer** | Windows 10 or 11 x64 for Setup. You can also [copy the files manually](docs/GUIDE.md#manual-installation) on Windows, macOS or Linux. |
+| **Computer** | Windows 10 or 11 x64, macOS 11 or newer, or 64-bit x86 Linux for Setup. You can also [copy the files manually](docs/GUIDE.md#manual-installation). |
 
-Neither download contains a game image, a translation patch or files extracted from a disc. This repository hosts builds, instructions and issue reports. Use a release ZIP below, since GitHub's automatic source archives contain just the repository files.
+No download contains a game image, a translation patch or files extracted from a disc. This repository hosts builds, instructions, issue reports and the source for Setup. The game player itself is not open source. Use a release download below, since GitHub's automatic source archives contain just the repository files.
 
 ## Install
 
-1. **[Download Setup](https://github.com/BryanKAdams/KingdomHearts3DS/releases/download/v0.9.0/KingdomHearts3DS-Setup-0.9.0-win64.zip)** and choose **Extract All**. Power off the console and put the card in your computer.
-2. **Open `Final Mix Setup.exe`.** Choose your ISO and the root of your SD card. Select **Review copy**, check the destination and confirm. Setup reads the files back to verify them.
-3. **Safely eject the card** and put it back in the console. In FBI choose **SD → cias → kh1-3ds.cia → Install CIA**. Start **KINGDOM HEARTS FINAL MIX** from the HOME Menu.
+1. Download Setup and extract all of it. Power off the console and put the card in your computer.
 
-<p align="center"><img src="docs/images/setup.png" width="552" alt="Final Mix Setup 0.9.0 showing the Choose ISO, SD card and Review copy controls"></p>
+   | Your computer | Download | Open |
+   | --- | --- | --- |
+   | **Windows** 10 or 11 x64 | [Windows ZIP](https://github.com/BryanKAdams/KingdomHearts3DS/releases/download/v0.9.1/KingdomHearts3DS-Setup-0.9.1-win64.zip) | `Final Mix Setup.exe` |
+   | **macOS** 11 or newer | [macOS ZIP](https://github.com/BryanKAdams/KingdomHearts3DS/releases/download/v0.9.1/KingdomHearts3DS-Setup-0.9.1-macos.zip) | `Final Mix Setup`, then [allow it](docs/GUIDE.md#macos-setup) |
+   | **Linux** x86-64 | [Linux tar.gz](https://github.com/BryanKAdams/KingdomHearts3DS/releases/download/v0.9.1/KingdomHearts3DS-Setup-0.9.1-linux-x64.tar.gz) | `./final-mix-setup` in a [terminal](docs/GUIDE.md#linux-setup) |
 
-**Prefer to copy it yourself?** [Download the smaller ZIP](https://github.com/BryanKAdams/KingdomHearts3DS/releases/download/v0.9.0/KingdomHearts3DS-0.9.0.zip) and follow the [file layout](docs/GUIDE.md#manual-installation). Both downloads contain the same CIA. Keep the ISO on the card after installation.
+2. **Open Setup.** Choose your ISO and the root of your SD card. Select **Review copy**, check the destination and confirm. Setup reads the files back to verify them.
+3. **Safely eject the card** and put it back in the console. In FBI choose **SD → cias → kh1-3ds-0.9.1.cia → Install CIA**. Start **KINGDOM HEARTS FINAL MIX** from the HOME Menu.
+
+<p align="center"><img src="docs/images/setup.png" width="552" alt="Final Mix Setup 0.9.1 showing the Choose ISO, SD card and Review copy controls"></p>
+
+**No card in your computer?** Choose **Save to a folder…** instead. Setup puts the finished `3ds` and `cias` folders there. Copy both to the root of your card later, and merge them with any folders already on it.
+
+**Prefer to copy it yourself?** [Download the smaller ZIP](https://github.com/BryanKAdams/KingdomHearts3DS/releases/download/v0.9.1/KingdomHearts3DS-0.9.1.zip) and follow the [file layout](docs/GUIDE.md#manual-installation). Every download contains the same CIA. Keep the ISO on the card after installation.
 
 ## Playing on two screens
 
@@ -55,7 +66,9 @@ Open **Options → Display** on the lower screen. Pick a mode, save your progres
 | **Smooth** | 800 × 480 | Smoother edges through downsampling |
 | **Stereo 3D** | 400 × 240 per eye | Adjustable depth on New 3DS and New 3DS XL |
 
-All four modes measured **30.0 FPS** standing still and moving in a short Awakening test on a physical New 3DS. Area transitions and busy scenes can run slower. [See the physical New 3DS timings and test limits](docs/TESTING.md), including what the stereo checks measured. Early areas have been tested. A full playthrough to the credits remains unverified.
+**30 FPS is the default.** To try 60, tap **30 FPS** on the Display page. It applies while you control Sora. Cutscenes, menus and movies keep their own timing. This option has only been tested in an emulator, so expect lower rates on a console and switch back if play feels uneven.
+
+All four modes measured **30.0 FPS** standing still and moving in a short Awakening test of 0.9.0 on a physical New 3DS. Area transitions and busy scenes can run slower. [See the physical New 3DS timings and test limits](docs/TESTING.md), including what the stereo checks measured. Early areas have been tested. A full playthrough to the credits remains unverified.
 
 ## Help and feedback
 

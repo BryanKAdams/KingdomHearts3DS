@@ -1,6 +1,31 @@
 # What the beta has passed
 
-[Beta 0.9.0 downloads](https://github.com/BryanKAdams/KingdomHearts3DS/releases/tag/v0.9.0) · [Player guide](GUIDE.md) · [Known issues](../CHANGELOG.md#known-issues)
+[Beta 0.9.1 downloads](https://github.com/BryanKAdams/KingdomHearts3DS/releases/tag/v0.9.1) · [Player guide](GUIDE.md) · [Known issues](../CHANGELOG.md#known-issues)
+
+**0.9.1 has been tested in the Azahar emulator, not on a console.** The physical New 3DS results further down are from 0.9.0.
+
+## 0.9.1 in Azahar
+
+- **Updating.** Installing 0.9.1 over 0.9.0 replaced the title. A save made in 0.9.0 then loaded into Awakening, and all four save files stayed byte-for-byte unchanged.
+- **New Game and saving.** An English run started a new game, finished the combat tutorial and made a save in Standard mode. That save loaded in all four display modes at both 30 and 60 FPS, and its files stayed unchanged. The scripted run doesn't react to enemies. One repeat missed the save, as one 0.9.0 run did.
+- **Japanese version.** A new game reached the combat tutorial at 30 FPS, but none of nine scripted runs got as far as making a save. The English save loaded in the Japanese version in Standard at 30 and 60 FPS, Smooth at 60 and Stereo 3D at 30, and its files stayed unchanged.
+- **Movie sound.** The full opening movie played in the English and Japanese versions with no gaps in the sound. In a separate development build, reads were stalled by 0.4 seconds to imitate a slow card. No movie sound was lost.
+- **Olympus Coliseum.** The repaired rooms matched known good copies for each English version checked. With one of them, a development build used a shortcut to reach the Guard Armor fight with weakened enemies, won it and returned to the lobby. The barrel trials haven't been played through.
+- **Unsupported disc.** An original North American image named `kh1.iso` was refused before the game started, and no save folder was created.
+- **Setup.** The Windows utility copied and verified a Japanese and an English-patched ISO on a simulated card that already held the 0.9.0 CIA. The old CIA and a test save were left alone. The packaged window also saved a complete set of files to an ordinary folder.
+
+| Loaded save, Awakening | 30 FPS setting | 60 FPS setting |
+| --- | ---: | ---: |
+| Standard | 30.0 | 59.2 |
+| Wide | 30.0 | 59.1 |
+| Smooth | 30.0 | 59.0 |
+| Stereo 3D | 30.0 | 59.1 |
+
+The accessory shop in Traverse Town averaged 30.0 and 51.1 FPS in Standard.
+
+Emulator frame rates don't predict console frame rates.
+
+# Results from 0.9.0
 
 **The short physical test reached 30 FPS in all four modes. The story test was incomplete.** The table below covers one location, Awakening. It doesn't establish a constant frame rate through battles, loading screens or later worlds.
 
@@ -55,11 +80,18 @@ The emulator table covers sequences that target 30 FPS, with 30 submitted frames
 
 The x64 launcher passed its bundled runtime and package checks. Setup read both a Japanese and a supported English-patched ISO, then copied and verified each on a simulated card. A second run kept matching files and left a test save in place. A mismatched installation ticket failed validation. These checks do not cover every SD reader or Windows configuration.
 
+## Linux and macOS Setup
+
+GitHub built both downloads, then ran them on Ubuntu 22.04, macOS 15 on Apple silicon and macOS 15 on Intel. Each run worked the real window against a mounted FAT32 disk image and an ordinary folder. Setup found the card, copied and read back both files, wrote nothing on a second run, stopped at a file that differed and left a test save alone. It refused a FAT16 volume.
+
+Those runs used a small stand-in for the ISO, because a real disc image can't be uploaded. The ISO check itself is the same code that read both real images on Windows. No physical card or reader has been tested on Linux or macOS. [See the checks](../tests/setup/check_portable.py)
+
 ## Still open
 
 - A complete playthrough to the credits, including later saves and load points.
+- Any 0.9.1 result on physical hardware, including the 60 FPS option and movie sound on a slow card.
 - A first installation of the exact public CIA from FBI on physical hardware and a complete first-save / restart / reload cycle there.
 - Subjective sound quality, slider comfort and hardware frame timing during demanding fights.
-- Upgrades from private builds, old save compatibility and testing across other card and console models.
+- Updating from 0.9.0 with FBI on a console, old save compatibility and testing across other card and console models.
 
 If you see a repeatable issue, [report the room, action and display mode](https://github.com/BryanKAdams/KingdomHearts3DS/issues/new/choose). Please keep your game files and saves private.

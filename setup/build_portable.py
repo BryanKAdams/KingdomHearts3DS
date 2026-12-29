@@ -31,7 +31,11 @@ RUNTIMES = {
 APP = ('kh1_setup.py', 'kh1_setup_core.py', 'kh1_media.py', 'kh1_transfer.py', 'kh1_version.py',
        'package_id.py', 'icon.png')
 DOCS = ('README.md', 'CHANGELOG.md', 'LICENSE.md', 'THIRD_PARTY_NOTICES.md', 'docs', 'LICENSES')
-UNUSED = ('test', 'idlelib', 'ensurepip', 'turtledemo', 'pydoc_data', 'site-packages', 'venv', 'lib2to3')
+UNUSED = ('test', 'idlelib', 'ensurepip', 'turtledemo', 'pydoc_data', 'site-packages', 'venv', 'lib2to3',
+          'dbm', 'sqlite3', 'curses')
+# Berkeley DB has copyleft terms. Setup uses none of these modules, so leave them out.
+MODULES = ('_dbm', 'readline', '_sqlite3', '_curses', '_curses_panel', '_xxtestfuzz', 'xxsubtype')
+NOTICES = ('bdb', 'libedit', 'sqlite', 'ncurses', 'tix')
 LINUX = '''#!/bin/sh
 # SPDX-License-Identifier: MIT
 # Start Setup with its bundled Python. Nothing is installed.
@@ -61,6 +65,9 @@ def runtime(parts, target, folder):
     lib = folder / 'lib/python3.13'
     for name in UNUSED:
         shutil.rmtree(lib / name, ignore_errors=True)
+    for name in MODULES:
+        for item in (lib / 'lib-dynload').glob(name + '.*'):
+            item.unlink()
     for item in lib.glob('config-*'):
         shutil.rmtree(item)
     for name in ('include', 'share', 'lib/pkgconfig'):
@@ -80,6 +87,13 @@ def runtime(parts, target, folder):
                     'python/licenses'], check=True)
     if len(list((folder / 'licenses').iterdir())) < 5:
         raise SystemExit('Missing runtime licences')
+    for name in NOTICES:
+        (folder / f'licenses/LICENSE.{name}.txt').unlink(missing_ok=True)
+    for item in folder.rglob('*'):
+        if item.is_file() and not item.is_symlink():
+            data = item.read_bytes()
+            if any(mark in data for mark in (b'Berkeley DB', b'GNU GENERAL PUBLIC', b'GNU AFFERO', b'GNU Readline')):
+                raise SystemExit('Unexpected copyleft component: ' + str(item))
 
 
 def app_files(folder, cia):

@@ -22,17 +22,19 @@ The player was built with devkitARM r66, GCC 15.1.0. Runtime components from lib
 
 The C, math and platform runtime libraries use components from [newlib](https://sourceware.org/newlib/) and [devkitPro](https://github.com/devkitPro/buildscripts/tree/24164cca86afaceaf37ad1a8ae6c204ff6049d85/dkarm-eabi). File-specific terms apply. The distribution includes the [newlib notices](LICENSES/NEWLIB.txt), [libgloss notices](LICENSES/LIBGLOSS.txt) and [additional source notices](LICENSES/NEWLIB-SUPPLEMENT.txt).
 
-## Windows Setup
+## Setup
 
-The Windows utility includes a self-contained Python and Tcl/Tk runtime. These desktop components are separate from the 3DS application.
+Each desktop utility includes a self-contained Python and Tcl/Tk runtime. These desktop components are separate from the 3DS application.
 
 | Component | Terms |
 | --- | --- |
 | Setup scripts and launcher marked MIT | [MIT](LICENSES/Setup-MIT.txt) |
-| CPython 3.14.2 and standard library | [Python license and included notices](LICENSES/Python.txt) |
-| Tcl 8.6.15 and Tk 8.6.15 | [Tcl terms](LICENSES/Tcl.txt) · [Tk terms](LICENSES/Tk.txt) |
+| CPython 3.14.2 (Windows), 3.13.18 (Linux, macOS) and standard library | [Python license and included notices](LICENSES/Python.txt) |
+| Tcl and Tk 8.6.15 (Windows), 9.0 (Linux, macOS) | [Tcl terms](LICENSES/Tcl.txt) · [Tk terms](LICENSES/Tk.txt) |
 | libffi | [License](LICENSES/libffi.txt) |
 | Expat | [License](LICENSES/Expat.txt) |
 | zlib-ng | [License](LICENSES/zlib-ng.txt) |
+
+The Linux and macOS runtimes come from [python-build-standalone](https://github.com/astral-sh/python-build-standalone). They link further libraries, such as OpenSSL and, on Linux, the X11 client libraries. Their license texts are in the `licenses` folder inside each bundled runtime.
 
 Each contributor retains their rights. The [project license](LICENSE.md) preserves the permissions in the licenses above.
