@@ -151,14 +151,15 @@ class Window:
         item = view.create_window(0, 0, window=body, anchor='nw')
         def resize(event=None):
             w, h = body.winfo_reqwidth(), body.winfo_reqheight()
-            cw, ch = view.winfo_width(), view.winfo_height()
+            cw = view.winfo_width()
             view.itemconfigure(item, width=max(w, cw))
             view.configure(scrollregion=(0, 0, max(w, cw), h))
-            if h > ch:
+            # Compare with the window: a visible bar must not cause the other one.
+            if h > root.winfo_height():
                 scroll_y.grid(row=0, column=1, sticky='ns')
             else:
                 scroll_y.grid_remove()
-            if w > cw:
+            if w > root.winfo_width():
                 scroll_x.grid(row=1, column=0, sticky='ew')
             else:
                 scroll_x.grid_remove()
