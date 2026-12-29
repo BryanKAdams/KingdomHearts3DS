@@ -67,6 +67,7 @@ jobs:
       - name: Build
         run: |
           tar -xzf parts/*aarch64*install_only_stripped.tar.gz -C /tmp
+          export TMPDIR=$(cd "$TMPDIR" && pwd -P) # /var is a link
           /tmp/python/bin/python3.13 -m unittest discover -s tests/setup -p 'test_*.py'
           /tmp/python/bin/python3.13 setup/build_portable.py macos parts/*.cia parts out
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

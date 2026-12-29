@@ -51,7 +51,7 @@ def drive(select):
         root.update()
         assert window.job is None
     window.dialog, window.messages = mock.Mock(), mock.Mock()
-    window.dialog.askopenfilename.return_value = str(iso)
+    window.dialog.askopenfilename.return_value = str(iso if not work.joinpath('linked home').exists() else work / 'linked home' / iso.name)
     window.messages.askokcancel.side_effect = lambda title, text, **k: said.append(title) or True
     window.messages.showinfo.side_effect = lambda title, text, **k: said.append(title)
     window.messages.showerror.side_effect = lambda title, text, **k: said.append('ERROR ' + text)
@@ -84,10 +84,12 @@ check(card)
 assert drive(pick_card) == ['SD card ready'], 'A second run must not write'
 folder = work / 'SD files'
 folder.mkdir()
+linked = work / 'linked home'  # Some systems reach the home folder through a link
+linked.symlink_to(work, target_is_directory=True)
 
 
 def pick_folder(window):
-    window.dialog.askdirectory.return_value = str(folder)
+    window.dialog.askdirectory.return_value = str(linked / folder.name)
     window.browse_for_folder()
 
 

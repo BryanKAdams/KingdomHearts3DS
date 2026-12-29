@@ -81,6 +81,15 @@ def ellipsis(text, limit=59):
     return text[:limit//3] + '…' + text[-(limit - limit//3 - 1):]
 
 
+def chosen(path):
+    """Follow links above a picked item, such as /home on some Linux systems.
+
+    Everything below the chosen destination is still checked for links.
+    """
+    path = Path(path)
+    return path if sys.platform == 'win32' else path.resolve()
+
+
 class Window:
     def __init__(self, root, package, *, preview=False):
         import tkinter as tk
@@ -301,7 +310,7 @@ class Window:
         if not iso:
             return
         self.disc = None
-        self.iso = Path(iso)
+        self.iso = chosen(iso)
         self.filename.configure(text=ellipsis(self.iso.name, 47), fg=WHITE)
         self.disc_info.configure(text='Choose a supported, uncompressed disc image.', fg=MUTED)
         self.changed()
@@ -334,7 +343,7 @@ class Window:
             return
         directory = self.dialog.askdirectory(parent=self.root, mustexist=True, title='Select the root of your SD card')
         if directory:
-            root = Path(directory)
+            root = chosen(directory)
             def verify(progress):
                 progress('scan', 0, 1)
                 media.card_identity(root)
@@ -348,7 +357,7 @@ class Window:
         directory = self.dialog.askdirectory(parent=self.root, mustexist=True,
                                              title='Choose a folder for the SD card files')
         if directory:
-            root = Path(directory)
+            root = chosen(directory)
             def verify(progress):
                 progress('scan', 0, 1)
                 core._folder_id(root)
