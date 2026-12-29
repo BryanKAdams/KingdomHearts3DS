@@ -1,0 +1,87 @@
+name: Game, display or save problem
+description: Report a problem after launching Kingdom Hearts Final Mix on the console
+title: "[Game] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check the [player guide](https://github.com/BryanKAdams/KingdomHearts3DS/blob/main/docs/GUIDE.md#troubleshooting) and [known issues](https://github.com/BryanKAdams/KingdomHearts3DS/blob/main/CHANGELOG.md#known-issues) first. Reports are public. Leave out disc images, patches, saves, keys, CIAs and identifying information.
+  - type: input
+    id: version
+    attributes:
+      label: Release version
+      placeholder: "0.9.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: console
+    attributes:
+      label: Where did you play?
+      options:
+        - New Nintendo 3DS
+        - New Nintendo 3DS XL
+        - New Nintendo 2DS XL
+        - Azahar
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: media
+    attributes:
+      label: Final Mix disc image
+      options:
+        - Japanese
+        - English-patched
+        - Unsure
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: What went wrong?
+      options:
+        - Startup or loading
+        - Saving or loading a save
+        - Story progression or gameplay
+        - Frame rate or stuttering
+        - Picture or Stereo 3D
+        - Audio
+        - Buttons or touch screen
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Which row is marked LIVE in Options → Display?
+      options:
+        - Standard
+        - Wide
+        - Smooth
+        - Stereo 3D
+        - Could not check
+    validations:
+      required: true
+  - type: input
+    id: place
+    attributes:
+      label: Last room, objective or screen
+      placeholder: "Awakening, Save Menu, before the slot list appeared"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What happened and how can we repeat it?
+      description: Include what you expected and whether it happened again on a fresh launch.
+      placeholder: |
+        1. I started from ...
+        2. I pressed ...
+        3. The screen showed ...
+    validations:
+      required: true
+  - type: textarea
+    id: timing
+    attributes:
+      label: Timing, sound and depth
+      description: "For a pause, give the wait in seconds and say whether music, animation or input continued. For 3D, include the slider percentage and whether you restarted after changing modes. For FPS, include the room and observed range."

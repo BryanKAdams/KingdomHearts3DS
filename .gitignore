@@ -1,0 +1,21 @@
+# Release repository. Allow only the reviewed documentation and support files.
+*
+!/.gitignore
+!/README.md
+!/CHANGELOG.md
+!/LICENSE.md
+!/THIRD_PARTY_NOTICES.md
+!/LICENSES/
+!/LICENSES/*.txt
+!/docs/
+!/docs/GUIDE.md
+!/docs/TESTING.md
+!/docs/images/
+!/docs/images/cover.svg
+!/docs/images/setup.png
+!/docs/images/home.png
+!/.github/
+!/.github/ISSUE_TEMPLATE/
+!/.github/ISSUE_TEMPLATE/config.yml
+!/.github/ISSUE_TEMPLATE/game.yml
+!/.github/ISSUE_TEMPLATE/setup.yml

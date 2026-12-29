@@ -1,0 +1,63 @@
+name: Setup or installation problem
+description: Report trouble downloading, checking an ISO, preparing the card or installing with FBI
+title: "[Setup] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please [check the ZIP](https://github.com/BryanKAdams/KingdomHearts3DS/blob/main/docs/GUIDE.md#verify-a-download) and [review the guide](https://github.com/BryanKAdams/KingdomHearts3DS/blob/main/docs/GUIDE.md#troubleshooting). Leave protection enabled if Windows flags a file. Do not upload disc images, patches, saves, CIAs, keys or personal paths.
+  - type: input
+    id: asset
+    attributes:
+      label: Download filename and version
+      placeholder: "KingdomHearts3DS-Setup-0.9.0-win64.zip"
+    validations:
+      required: true
+  - type: dropdown
+    id: checksum
+    attributes:
+      label: Did the ZIP match SHA256SUMS.txt?
+      options:
+        - "Yes"
+        - "No"
+        - Could not check
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Operating system and console model
+      placeholder: "Windows 11 x64, New 3DS XL"
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Which step failed?
+      options:
+        - Download or extraction
+        - Opening Setup
+        - Security or antivirus warning
+        - Reading the ISO
+        - Detecting the SD card
+        - Copy or verification
+        - Manual file placement
+        - FBI installation
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: disc
+    attributes:
+      label: Disc version
+      options:
+        - Japanese Final Mix
+        - English-patched Final Mix
+        - Unsure or not applicable
+  - type: textarea
+    id: problem
+    attributes:
+      label: Steps and exact error message
+      description: "Remove personal details. For a card problem include FAT32 status and approximate free space. For a warning include the scanner name and detection label."
+    validations:
+      required: true

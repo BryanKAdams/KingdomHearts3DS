@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-labelledby="title desc">
+  <title id="title">Kingdom Hearts Final Mix for New Nintendo 3DS</title>
+  <desc id="desc">A silver key over a blue and gold glass medallion in a field of stars.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" x2=".92" y1="0" y2="1">
+      <stop stop-color="#06132d"/><stop offset=".52" stop-color="#10284d"/><stop offset="1" stop-color="#080f23"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#529cf0" stop-opacity=".8"/><stop offset=".58" stop-color="#2662ab" stop-opacity=".28"/><stop offset="1" stop-color="#1d4d96" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop stop-color="#fff0bd"/><stop offset=".4" stop-color="#e3a844"/><stop offset=".66" stop-color="#ffdc87"/><stop offset="1" stop-color="#ac611c"/>
+    </linearGradient>
+    <linearGradient id="silver" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#647fae"/><stop offset=".22" stop-color="#f7fdff"/><stop offset=".46" stop-color="#a6c3e3"/><stop offset=".7" stop-color="#eff8ff"/><stop offset="1" stop-color="#84a0cc"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" x2="1" y1="0" y2=".5">
+      <stop stop-color="#132f84"/><stop offset=".7" stop-color="#265cc1"/><stop offset="1" stop-color="#48bad6"/>
+    </linearGradient>
+    <g id="spark" fill="#fff2c5"><path d="M0-11 1.8-2 8 0 1.8 2 0 11-1.8 2-8 0-1.8-2Z"/></g>
+    <g id="cluster" fill="#cee9ff">
+      <circle cx="8" cy="4" r="1.6"/><circle cx="75" cy="47" r="1"/><circle cx="84" cy="7" r=".9"/><circle cx="12" cy="81" r=".9"/><circle cx="37" cy="92" r="1.3"/><circle cx="130" cy="88" r="1.6"/><circle cx="174" cy="23" r="1.1"/><circle cx="225" cy="73" r="1.1"/><circle cx="206" cy="106" r=".8"/><circle cx="104" cy="119" r=".7"/><circle cx="145" cy="40" r=".8"/>
+    </g>
+    <g id="pane" stroke="#091d4d" stroke-width="2.4" stroke-linejoin="round">
+      <path d="M0-104 A104 104 0 0 1 73.54-73.54 L23-23 0-32Z" fill="url(#glass)"/>
+      <path d="M0-94 Q23-83 28-68 Q43-73 66-66 L39-39 0-55Z" fill="#4986e6"/>
+      <circle cx="34" cy="-82" r="4.7" fill="#ffe6a3"/>
+      <path d="M0-104 0-115 M20-102 22-113 M40-96 44-106 M58-87 64-96"/>
+    </g>
+    <g id="petal" stroke="#091d4d" stroke-width="2.4" stroke-linejoin="round">
+      <path d="M0-97 Q-29-74 0-47 Q29-74 0-97Z" fill="#2453af"/>
+      <path d="M0-84 Q7-95 13-86 Q18-76 0-64 Q-18-76-13-86 Q-7-95 0-84Z" fill="currentColor" stroke-width="1.9"/>
+      <path d="M0-49 15-35 0-16-15-35Z" fill="#88d4eb"/>
+    </g>
+    <g id="pair">
+      <use xlink:href="#pane" color="#e55163"/><use xlink:href="#pane" color="#ffce60" transform="rotate(45)"/>
+    </g>
+    <g id="key" stroke-linejoin="round">
+      <path d="M-6-48 H6 V88 H-6Z M5 56 H31 V66 H22 V74 H31 V85 H5Z M-12-45 H12 V-36 H-12Z M-9 48 H9 V53 H-9Z M-10 87 H10 V94 H-10Z" fill="url(#silver)" stroke="#253f71" stroke-width="1.6"/>
+      <path d="M0-49 C-12-61-42-74-30-92 Q-16-110 0-89 Q16-110 30-92 C42-74 12-61 0-49Z" stroke="#233765" stroke-width="13" fill="none"/>
+      <path d="M0-49 C-12-61-42-74-30-92 Q-16-110 0-89 Q16-110 30-92 C42-74 12-61 0-49Z" stroke="url(#silver)" stroke-width="10" fill="none"/>
+      <path d="M-3-33 V46 M-8-43 H9" fill="none" stroke="#f5fbff" stroke-width="2"/>
+      <path d="M0-58 8-48 0-38-8-48Z" fill="url(#gold)" stroke="#71411d" stroke-width="1.5"/>
+    </g>
+  </defs>
+  <rect width="1200" height="340" rx="22" fill="url(#sky)"/>
+  <ellipse cx="219" cy="168" rx="319" ry="265" fill="url(#halo)"/>
+  <g opacity=".54">
+    <use xlink:href="#cluster" x="46" y="31"/><use xlink:href="#cluster" x="344" y="25"/>
+    <use xlink:href="#cluster" x="578" y="16"/><use xlink:href="#cluster" x="915" y="49"/>
+    <use xlink:href="#cluster" x="31" y="194"/><use xlink:href="#cluster" x="300" y="190"/>
+    <use xlink:href="#cluster" x="557" y="196"/><use xlink:href="#cluster" x="781" y="219"/>
+    <use xlink:href="#cluster" x="972" y="182"/>
+  </g>
+  <path d="M32 17H1168L1183 32V308L1168 323H32L17 308V32Z" fill="none" stroke="#e4c58c" opacity=".59"/>
+  <path d="M57 259 Q318 403 746 279 T1152 87 M50 80 Q214-17 501 76 T1148 250" fill="none" stroke="#6eb2dd" opacity=".15"/>
+  <g transform="translate(216 170)">
+    <circle r="139" stroke="#b8d8fb" stroke-opacity=".35" stroke-width="1.5" fill="none" stroke-dasharray="1 8"/>
+    <circle r="129" stroke="#ffd78e" stroke-width="1" fill="none"/>
+    <circle r="120" fill="#1a3a7b" stroke="url(#gold)" stroke-width="8"/>
+    <circle r="114" fill="#75c9ef" stroke="#0c2452" stroke-width="3"/>
+    <use xlink:href="#pair"/><use xlink:href="#pair" transform="rotate(90)"/><use xlink:href="#pair" transform="rotate(180)"/><use xlink:href="#pair" transform="rotate(270)"/>
+    <use xlink:href="#petal" color="#e55163" transform="rotate(0)"/>
+    <use xlink:href="#petal" color="#ffce60" transform="rotate(45)"/>
+    <use xlink:href="#petal" color="#e55163" transform="rotate(90)"/>
+    <use xlink:href="#petal" color="#ffce60" transform="rotate(135)"/>
+    <use xlink:href="#petal" color="#e55163" transform="rotate(180)"/>
+    <use xlink:href="#petal" color="#ffce60" transform="rotate(225)"/>
+    <use xlink:href="#petal" color="#e55163" transform="rotate(270)"/>
+    <use xlink:href="#petal" color="#ffce60" transform="rotate(315)"/>
+    <circle r="28" fill="#081e45" stroke="url(#gold)" stroke-width="3.6"/><circle r="20" fill="url(#gold)"/>
+    <use xlink:href="#key" transform="rotate(42) scale(1.14)"/>
+    <use xlink:href="#spark" x="87" y="-83"/><use xlink:href="#spark" x="-102" y="71"/>
+  </g>
+  <use xlink:href="#spark" x="64" y="94"/><use xlink:href="#spark" x="373" y="242"/>
+  <use xlink:href="#spark" x="1128" y="72"/><use xlink:href="#spark" x="1047" y="272"/>
+  <g text-anchor="middle">
+    <text x="747" y="91" fill="#b5dafa" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" letter-spacing="6">NEW NINTENDO 3DS</text>
+    <text x="746" y="185" fill="#f6f9ff" font-family="Georgia, 'Times New Roman', serif" font-size="73" letter-spacing="2.5">KINGDOM HEARTS</text>
+    <path d="M475 238H568M914 238H1007" stroke="#e8bd78" stroke-width="1.6"/>
+    <path d="M564 238 571 234 578 238 571 242ZM904 238 911 234 918 238 911 242Z" fill="#f6d489"/>
+    <text x="747" y="251" fill="#ffda93" font-family="Georgia, 'Times New Roman', serif" font-size="37" letter-spacing="11">FINAL MIX</text>
+  </g>
+</svg>
