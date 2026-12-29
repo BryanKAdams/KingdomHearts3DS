@@ -19,3 +19,13 @@
 !/.github/ISSUE_TEMPLATE/config.yml
 !/.github/ISSUE_TEMPLATE/game.yml
 !/.github/ISSUE_TEMPLATE/setup.yml
+!/.github/workflows/
+!/.github/workflows/setup.yml
+!/setup/
+!/setup/*.py
+!/setup/macos_launcher.c
+!/setup/icon.png
+!/setup/START HERE *.txt
+!/tests/
+!/tests/setup/
+!/tests/setup/*.py

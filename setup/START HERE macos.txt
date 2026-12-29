@@ -1,0 +1,61 @@
+KINGDOM HEARTS FINAL MIX 3DS
+0.9.1 beta | BryanKAdamsTV
+
+Read this before installing
+
+Updating from 0.9.0: install 0.9.1 over it. Do not uninstall 0.9.0 first.
+Your ISO and saves stay where they are. If you have a 1.x test build, keep
+it. The title ID is 000400000E174200 and 0.9.1 is lower than 1.x. Do not
+force a downgrade. Back up the entire /3ds/kh1/mc0/ folder if present.
+
+You need a New 3DS, New 3DS XL or New 2DS XL with custom firmware and FBI.
+
+Supply an uncompressed ISO from your own Japanese PS2 Final Mix disc
+(SLPS_251.98). Selected English-patched images of that disc also work.
+No game files or patch are included. Allow 4 GB free on the FAT32 card
+already initialized by your console. Power off before removing the card.
+
+On macOS 11 or newer (Apple silicon or Intel)
+
+1. Extract the ZIP and open Final Mix Setup. The app is not signed with an
+   Apple Developer ID, so macOS blocks it the first time. Close that message,
+   open System Settings > Privacy & Security, scroll down and choose Open
+   Anyway. If macOS asks to allow access to a removable volume, allow it.
+2. Insert the card in the computer. Choose your ISO.
+3. Select the SD card, choose Review copy and check both paths.
+4. Confirm and wait for SD card ready. Matching files are kept. A different
+   file at the destination stops the copy. Keep the card connected until done.
+
+No card in the computer? Choose Save to a folder. Setup creates 3ds and cias
+there. Copy both to the root of the card. If Finder asks, choose
+Merge, never Replace. Replacing /3ds deletes your saves in /3ds/kh1/mc0/.
+
+On the console
+
+1. Safely eject the card. Return it to the powered-off console.
+2. Open FBI. Choose SD > cias > kh1-3ds-0.9.1.cia > Install CIA.
+3. Launch KINGDOM HEARTS FINAL MIX on the HOME Menu. Leave the ISO in place.
+   Hold Start during the logos to speed them up. Release it before the menu.
+4. Choose Options > Display on the touch screen. Save and exit normally
+   before restarting to apply another mode. For Stereo 3D on New 3DS or
+   New 3DS XL, start with the slider down and raise it in a playable scene.
+
+For the experimental 60 FPS option, tap 30 FPS on the Display page.
+It has only been tested in an emulator. The default is 30.
+
+Save at a save point using MEMORY CARD slot 1. The save list can take time.
+Wait for the operation to complete. Start + Select exits and stores settings.
+It does not create a save. Keep regular backups of /3ds/kh1/mc0/.
+
+The physical story replay reached the Destiny Islands storm and missed the
+next checkpoint. Later progression and a full playthrough are unverified.
+See docs/GUIDE.md and docs/TESTING.md in a text editor. Keep your disc image,
+personal details, keys, saves and CIA out of bug reports.
+
+Release and checksums
+https://github.com/BryanKAdams/KingdomHearts3DS/releases/tag/v0.9.1
+
+CIA SHA-256
+39ba727bcba975cca4c40460e58681bb005450edc4e03fe135f6b29e99d826d6
+
+See LICENSE.md and THIRD_PARTY_NOTICES.md in this folder.

@@ -1,0 +1,102 @@
+name: Setup for Linux and macOS
+
+on:
+  workflow_dispatch:
+  push:
+    paths: ['setup/**', 'tests/setup/**', '.github/workflows/setup.yml']
+
+permissions:
+  contents: write # needed to read the CIA from a draft release
+
+env:
+  PYTHON_BUILD: https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.13.18%2B20261215
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  linux:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - name: Get the pinned parts
+        run: |
+          mkdir parts out
+          version=$(python3 -c "import sys; sys.path.insert(0,'setup'); import package_id; print(package_id.VERSION)")
+          gh release download "v$version" -p "KingdomHearts3DS-$version.zip" -D parts
+          unzip -j parts/KingdomHearts3DS-$version.zip '*.cia' -d parts
+          for kind in install_only_stripped.tar.gz pgo+lto-full.tar.zst; do
+            curl -fsSL --retry 3 -o "parts/cpython-3.13.18+20261215-x86_64-unknown-linux-gnu-$kind" "$PYTHON_BUILD-x86_64-unknown-linux-gnu-${kind/+/%2B}"
+          done
+          sudo apt-get update -q && sudo apt-get install -yq xvfb imagemagick dosfstools zstd
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests/setup -p 'test_*.py'
+      - name: Build
+        run: |
+          tar -xzf parts/*install_only_stripped.tar.gz -C /tmp
+          /tmp/python/bin/python3.13 setup/build_portable.py linux parts/*.cia parts out
+      - name: Check the download on real FAT volumes
+        run: |
+          mkdir /tmp/use /tmp/work && tar -xzf out/*.tar.gz -C /tmp/use
+          disk() { truncate -s "$2" "/tmp/$1.img"; mkfs.vfat -F "$3" "/tmp/$1.img" >/dev/null; sudo mkdir -p "/media/$1"
+                   sudo mount -o loop,uid=$(id -u) "/tmp/$1.img" "/media/$1"; }
+          disk "SD CARD" 128M 32
+          disk fat16 64M 16
+          sudo udevadm settle
+          cd / && S="/tmp/use/Final Mix Setup"
+          xvfb-run -a -s '-screen 0 1280x800x24' "$S/runtime/bin/python3.13" -I -B -S "$GITHUB_WORKSPACE/tests/setup/check_portable.py" "$S/app" "/media/SD CARD" /tmp/work /media/fat16
+          xvfb-run -a -s '-screen 0 1280x800x24' sh -c "'$S/final-mix-setup' --preview & sleep 2; import -window root '$GITHUB_WORKSPACE/out/window.png'; wait"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with: {name: linux, path: "out/*.*", if-no-files-found: ignore}
+
+  macos:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - name: Get the pinned parts
+        run: |
+          mkdir parts out
+          version=$(python3 -c "import sys; sys.path.insert(0,'setup'); import package_id; print(package_id.VERSION)")
+          gh release download "v$version" -p "KingdomHearts3DS-$version.zip" -D parts
+          unzip -j parts/KingdomHearts3DS-$version.zip '*.cia' -d parts
+          for arch in aarch64 x86_64; do for kind in install_only_stripped.tar.gz pgo%2Blto-full.tar.zst; do
+            curl -fsSL --retry 3 -o "parts/cpython-3.13.18+20261215-$arch-apple-darwin-$(echo $kind | sed 's/%2B/+/')" "$PYTHON_BUILD-$arch-apple-darwin-$kind"
+          done; done
+          command -v unzstd || brew install -q zstd
+      - name: Build
+        run: |
+          tar -xzf parts/*aarch64*install_only_stripped.tar.gz -C /tmp
+          /tmp/python/bin/python3.13 -m unittest discover -s tests/setup -p 'test_*.py'
+          /tmp/python/bin/python3.13 setup/build_portable.py macos parts/*.cia parts out
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: {name: macos, path: "out/*.zip"}
+
+  macos-check:
+    needs: macos
+    strategy:
+      fail-fast: false
+      matrix: {os: [macos-15, macos-15-intel]}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - name: Check the download on real FAT volumes
+        run: |
+          gh run download ${{ github.run_id }} -n macos -D in
+          mkdir -p ~/use ~/work && ditto -x -k in/*.zip ~/use
+          APP="$HOME/use/Final Mix Setup/Final Mix Setup.app"
+          codesign --verify --deep --strict "$APP"
+          cd / && "$APP/Contents/MacOS/FinalMixSetup" --self-test
+          for d in "SD CARD:FAT32:128m" "FATSIX:FAT16:64m"; do IFS=: read name fs size <<<"$d"
+            hdiutil create -quiet -size $size -layout MBRSPUD -fs "MS-DOS $fs" -volname "$name" "$HOME/$fs.dmg"
+            hdiutil attach -quiet "$HOME/$fs.dmg"
+          done
+          mount; diskutil info "/Volumes/SD CARD"
+          R="$APP/Contents/Resources/runtime-$(uname -m)"
+          "$R/bin/python3.13" -I -B -S "$GITHUB_WORKSPACE/tests/setup/check_portable.py" "$APP/Contents/Resources/app" "/Volumes/SD CARD" "$HOME/work" /Volumes/FATSIX
+          open -n "$APP" --args --preview; sleep 2.5; screencapture -x "$GITHUB_WORKSPACE/window-${{ matrix.os }}.png"
+          sleep 3; codesign --verify --deep --strict "$APP"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with: {name: "window-${{ matrix.os }}", path: "window-*.png", if-no-files-found: ignore}
