@@ -100,7 +100,7 @@ def _exact_child(parent, name):
 
 # Each beta has its own file name, so an update never has to replace the
 # CIA from an earlier release. A differing file at this path still stops.
-CIA_NAME = 'kh1-3ds-0.9.1.cia'
+CIA_NAME = 'kh1-3ds-0.9.2.cia'
 
 
 def _guard_destinations(root, iso_name):
