@@ -7,18 +7,16 @@
 **A native New Nintendo 3DS port by BryanKAdamsTV**  
 Bring your own PS2 disc image. Play from the HOME Menu.
 
-[![Discord](https://img.shields.io/badge/Discord-Join-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/WD84X5wzyX)
-
-[**Download Setup**](#install) &nbsp; · &nbsp; [**Manual install ZIP**](https://github.com/BryanKAdams/KingdomHearts3DS/releases/download/v0.9.1/KingdomHearts3DS-0.9.1.zip) &nbsp; · &nbsp; [**Beta 0.9.1 & checksums**](https://github.com/BryanKAdams/KingdomHearts3DS/releases/tag/v0.9.1)
+[**Download Setup**](#install) &nbsp; · &nbsp; [**Manual install ZIP**](https://github.com/BryanKAdams/KingdomHearts3DS/releases/download/v0.9.2/KingdomHearts3DS-0.9.2.zip) &nbsp; · &nbsp; [**Beta 0.9.2 & checksums**](https://github.com/BryanKAdams/KingdomHearts3DS/releases/tag/v0.9.2)
 
 [Install](#install) &nbsp; · &nbsp; [Controls](docs/GUIDE.md#controls) &nbsp; · &nbsp; [3D and speed](#picture-and-performance) &nbsp; · &nbsp; [Saves](docs/GUIDE.md#saving-and-loading) &nbsp; · &nbsp; [Help](docs/GUIDE.md#troubleshooting) &nbsp; · &nbsp; [Changes](CHANGELOG.md)
 
 </div>
 
 > [!IMPORTANT]
-> **Updating from 0.9.0?** Install 0.9.1 over it. Leave the old version installed, and keep your ISO and saves where they are. Back up `/3ds/kh1/mc0/` first. If you have a 1.x test build, keep it. This beta has a lower version number and won't install over it cleanly.
+> **Updating from 0.9.0 or 0.9.1?** Install 0.9.2 over it. Leave the old version installed, and keep your ISO and saves where they are. Back up `/3ds/kh1/mc0/` first. If you have a 1.x test build, keep it. This beta has a lower version number and won't install over it cleanly.
 
-**New in 0.9.1:** Setup for Linux and macOS, steadier movie sound, a built-in repair for the Olympus Coliseum rooms in English-patched copies and an experimental 60 FPS option. [See all changes](CHANGELOG.md)
+**New in 0.9.2:** Switch display modes live, raise the physical slider for stereo, and use remap-aware 3DS-style controller prompts. The 0.9.1 movie and Coliseum fixes remain. [See all changes](CHANGELOG.md)
 
 ## What you need
 
@@ -27,7 +25,7 @@ Bring your own PS2 disc image. Play from the HOME Menu.
 | **Console** | New Nintendo 3DS, New 3DS XL or New 2DS XL with custom firmware and FBI. The original 3DS, 3DS XL and 2DS are unsupported. |
 | **Game** | Your own Japanese PS2 *Kingdom Hearts Final Mix* disc (`SLPS_251.98`) as a plain `.iso`. [Certain English-patched copies](docs/GUIDE.md#your-disc-image) also work. The original North American game (`SLUS_203.70`) is not supported yet. |
 | **SD card** | FAT32, already used in your console, with at least 4 GB free. |
-| **Computer** | Windows 10 or 11 x64, macOS 11 or newer, or 64-bit x86 Linux for Setup. You can also [copy the files manually](docs/GUIDE.md#manual-installation). |
+| **Computer** | Windows 10 or 11 x64, macOS 11 or newer (Apple silicon or Intel), or 64-bit x86 Linux for Setup. You can also [copy the files manually](docs/GUIDE.md#manual-installation). |
 
 No download contains a game image, a translation patch or files extracted from a disc. This repository hosts builds, instructions, issue reports and the source for Setup. The game player itself is not open source. Use a release download below, since GitHub's automatic source archives contain just the repository files.
 
@@ -37,18 +35,18 @@ No download contains a game image, a translation patch or files extracted from a
 
    | Your computer | Download | Open |
    | --- | --- | --- |
-   | **Windows** 10 or 11 x64 | [Windows ZIP](https://github.com/BryanKAdams/KingdomHearts3DS/releases/download/v0.9.1/KingdomHearts3DS-Setup-0.9.1-win64.zip) | `Final Mix Setup.exe` |
-   | **macOS** 11 or newer | [macOS ZIP](https://github.com/BryanKAdams/KingdomHearts3DS/releases/download/v0.9.1/KingdomHearts3DS-Setup-0.9.1-macos.zip) | `Final Mix Setup`, then [allow it](docs/GUIDE.md#macos-setup) |
-   | **Linux** x86-64 | [Linux tar.gz](https://github.com/BryanKAdams/KingdomHearts3DS/releases/download/v0.9.1/KingdomHearts3DS-Setup-0.9.1-linux-x64.tar.gz) | `./final-mix-setup` in a [terminal](docs/GUIDE.md#linux-setup) |
+   | **Windows** 10 or 11 x64 | [Windows ZIP](https://github.com/BryanKAdams/KingdomHearts3DS/releases/download/v0.9.2/KingdomHearts3DS-Setup-0.9.2-win64.zip) | `Final Mix Setup.exe` |
+   | **macOS** 11 or newer | [macOS ZIP](https://github.com/BryanKAdams/KingdomHearts3DS/releases/download/v0.9.2/KingdomHearts3DS-Setup-0.9.2-macos.zip) | `Final Mix Setup.app` (Apple silicon and Intel; see [macOS Setup](docs/GUIDE.md#macos-setup)) |
+   | **Linux** x86-64 | [Linux tar.gz](https://github.com/BryanKAdams/KingdomHearts3DS/releases/download/v0.9.2/KingdomHearts3DS-Setup-0.9.2-linux-x64.tar.gz) | `./final-mix-setup` in a [terminal](docs/GUIDE.md#linux-setup) |
 
 2. **Open Setup.** Choose your ISO and the root of your SD card. Select **Review copy**, check the destination and confirm. Setup reads the files back to verify them.
-3. **Safely eject the card** and put it back in the console. In FBI choose **SD → cias → kh1-3ds-0.9.1.cia → Install CIA**. Start **KINGDOM HEARTS FINAL MIX** from the HOME Menu.
+3. **Safely eject the card** and put it back in the console. In FBI choose **SD → cias → kh1-3ds-0.9.2.cia → Install CIA**. Start **KINGDOM HEARTS FINAL MIX** from the HOME Menu.
 
 <p align="center"><img src="docs/images/setup.png" width="552" alt="Final Mix Setup 0.9.1 showing the Choose ISO, SD card and Review copy controls"></p>
 
 **No card in your computer?** Choose **Save to a folder…** instead. Setup puts the finished `3ds` and `cias` folders there. Copy both to the root of your card later, and merge them with any folders already on it.
 
-**Prefer to copy it yourself?** [Download the smaller ZIP](https://github.com/BryanKAdams/KingdomHearts3DS/releases/download/v0.9.1/KingdomHearts3DS-0.9.1.zip) and follow the [file layout](docs/GUIDE.md#manual-installation). Every download contains the same CIA. Keep the ISO on the card after installation.
+**Prefer to copy it yourself?** [Download the smaller ZIP](https://github.com/BryanKAdams/KingdomHearts3DS/releases/download/v0.9.2/KingdomHearts3DS-0.9.2.zip) and follow the [file layout](docs/GUIDE.md#manual-installation). All 0.9.2 downloads contain the same CIA. Keep the ISO on the card after installation.
 
 ## Playing on two screens
 
@@ -59,7 +57,7 @@ No download contains a game image, a translation patch or files extracted from a
 
 ## Picture and performance
 
-Open **Options → Display** on the lower screen. Pick a mode, save your progress, close the game normally and relaunch. For **Stereo 3D**, begin with the slider down and raise it gradually. On New 2DS XL, use a 2D mode.
+Open **Options → Display** on the lower screen. Select a flat mode live. Raise the physical slider to enter stereo automatically; lower it to restore your last flat mode. New 2DS XL stays in 2D. Final Mix prompts use the mapped physical 3DS buttons.
 
 | Mode | Render size | Best for |
 | --- | --- | --- |
@@ -74,7 +72,8 @@ All four modes measured **30.0 FPS** standing still and moving in a short Awaken
 
 ## Help and feedback
 
-- [Join the Discord community](https://discord.gg/WD84X5wzyX) for testing feedback, support and development updates.
+- [Join the Discord community](https://discord.gg/WD84X5wzyX) for testing and development updates.
+
 - [Fix a startup, sound, picture or save problem](docs/GUIDE.md#troubleshooting)
 - [Check your ZIP](docs/GUIDE.md#verify-a-download) · [Read known issues](CHANGELOG.md#known-issues)
 - [Search issues](https://github.com/BryanKAdams/KingdomHearts3DS/issues) · [Report a problem](https://github.com/BryanKAdams/KingdomHearts3DS/issues/new/choose)
@@ -83,6 +82,6 @@ Please share the release link. Keep disc images, patches, saves, keys and person
 
 ---
 
-This unofficial fan project is independent of Disney, Square Enix, Sony and Nintendo. All game content and trademarks belong to their respective owners. Thanks to the [KH1 decompilation](https://github.com/ShayVD/kh1-decomp) and [Vita port](https://github.com/ShayVD/kh1-vita) contributors.
+Development uses extensive AI coding assistance. This unofficial fan project is independent of Disney, Square Enix, Sony and Nintendo. All game content and trademarks belong to their respective owners. Thanks to the [KH1 decompilation](https://github.com/ShayVD/kh1-decomp) and [Vita port](https://github.com/ShayVD/kh1-vita) contributors.
 
 [License](LICENSE.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
