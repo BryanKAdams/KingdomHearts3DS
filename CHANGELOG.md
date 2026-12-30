@@ -1,5 +1,11 @@
 # Release notes
 
+## 0.9.2 beta
+
+- Live Standard, Wide and Smooth switching; the physical 3D slider selects stereo and restores the previous flat mode when lowered.
+- Final Mix prompts now show 3DS buttons and follow configured bindings.
+- SDK 0.2.0 native player; previous 0.9.1 fixes retained. Native emulator QA and Windows, Linux and macOS packaged self-tests/synthetic transfer checks completed; real-disc and physical hardware validation remain open. macOS tested on ARM64 and Rosetta, not a physical Intel Mac.
+
 ## [0.9.1 beta](https://github.com/BryanKAdams/KingdomHearts3DS/releases/tag/v0.9.1)
 
 Install it over 0.9.0. Your ISO and saves stay in place.
@@ -43,7 +49,7 @@ First public beta of *Kingdom Hearts Final Mix* for the New Nintendo 3DS family.
 - The automated physical playthrough reached the Destiny Islands storm and missed the next checkpoint. Later story progression and a full playthrough remain unverified.
 - Startup and the save list can take time. The save panel can pause while music continues. Wait for card activity to finish before closing.
 - The game targets 30 FPS. Busy scenes and transitions can dip below that rate. An early Smooth tutorial test and a separate stereo settings test each needed a retry in Azahar.
-- Changing display modes can require a normal exit and relaunch. Physical slider feel and long sessions in 3D need more feedback.
+- Prior 0.9.0/0.9.1 builds could require a normal exit and relaunch. Physical slider feel and long sessions in 3D need more feedback.
 - This beta shares its title ID with earlier 1.x test builds. Keep existing installations and private saves separate. Do not downgrade.
 
 [Install and play](docs/GUIDE.md) · [Read the test results](docs/TESTING.md) · [Report an issue](https://github.com/BryanKAdams/KingdomHearts3DS/issues/new/choose)
