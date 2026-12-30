@@ -15,7 +15,7 @@ import kh1_version
 
 
 PROGRAM = 0x000400000E174200
-VERSION = '0.9.1'
+VERSION = '0.9.2'
 TITLE_VERSION = kh1_version.encode(VERSION)
 PACKAGE = 'kh1-3ds.cia'
 
@@ -44,7 +44,7 @@ def _check(ok, message='The bundled CIA is invalid. Extract a fresh copy of Setu
 
 
 def check_package(path: Path, digest: str, *, expected_version=VERSION, expected_title_version=TITLE_VERSION) -> Package:
-    """The build pins a previously audited, single-content 0.9.1 CIA.
+    """The build pins a previously audited, single-content 0.9.2 CIA.
 
     This is a check against corruption or mixing bundles, not a signature.
     Do not accept a checksum supplied by a file picker or the SD card.
