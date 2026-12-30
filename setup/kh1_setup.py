@@ -406,7 +406,7 @@ class Window:
         self.set_status('Copy verified. Safely eject the card before removing it.')
         self.messages.showinfo('SD card ready',
             'Both files are verified. Safely eject the card, then insert it into your New Nintendo 3DS.\n\n'
-            'Install /cias/' + core.transfer.CIA_NAME + ' with FBI. It updates 0.9.0 in place.\n'
+            'Install /cias/' + core.transfer.CIA_NAME + ' with FBI. It updates 0.9.0 or 0.9.1 in place.\n'
             'Keep the ISO in /3ds/kh1/.', parent=self.root)
 
     def folder_done(self, unused):
