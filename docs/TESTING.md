@@ -1,6 +1,11 @@
 # What the beta has passed
 
-[Beta 0.9.1 downloads](https://github.com/BryanKAdams/KingdomHearts3DS/releases/tag/v0.9.1) · [Player guide](GUIDE.md) · [Known issues](../CHANGELOG.md#known-issues)
+## 0.9.2 release evidence
+
+SDK 0.2.0 native emulator diagnostic: 6,800 guest frames, seven live display transitions, 150 stereo eye pairs, 2,927 shadow composites, 4,901 PICA frames with no drops or failures. A separate 9,500-frame New Game tutorial showed the new B badge in the original jump prompt; 6,251 PICA frames, no drops/failures. A 14,500-frame remap diagnostic then showed Y for the same jump prompt after a B/Y swap, plus A target mapping. It submitted 8,751 PICA frames without drops or failures. Windows packaged self-test and synthetic exact CIA transfer passed. Linux packaged native launcher self-test and synthetic exact CIA transfer passed. macOS 0.9.2 ad-hoc signature verified with strict deep codesign, and the bundled launcher self-test and synthetic exact CIA transfer passed on macOS 26.6.2 in both ARM64 native and x86-64 Rosetta modes. Native GUI preview exited successfully. The synthetic folder tests retained the prior CIA and save markers, reproduced the fixture ISO and the exact stock CIA, and a repeated install required zero bytes and preserved file modification times. No real game disc, SD card, or 3DS console was used for these macOS checks; physical Intel Mac runtime, older macOS versions, and 3DS hardware certification remain open. 0.9.1 results below are historical and not automatically inherited as equivalent runtime proof.
+
+
+[Beta 0.9.2 downloads](https://github.com/BryanKAdams/KingdomHearts3DS/releases/tag/v0.9.2) · [Player guide](GUIDE.md) · [Known issues](../CHANGELOG.md#known-issues)
 
 **0.9.1 has been tested in the Azahar emulator, not on a console.** The physical New 3DS results further down are from 0.9.0.
 
