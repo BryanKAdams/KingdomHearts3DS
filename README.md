@@ -7,6 +7,8 @@
 **A native New Nintendo 3DS port by BryanKAdamsTV**  
 Bring your own PS2 disc image. Play from the HOME Menu.
 
+[![Discord](https://img.shields.io/badge/Discord-Join-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/WD84X5wzyX)
+
 [**Download Setup**](#install) &nbsp; · &nbsp; [**Manual install ZIP**](https://github.com/BryanKAdams/KingdomHearts3DS/releases/download/v0.9.1/KingdomHearts3DS-0.9.1.zip) &nbsp; · &nbsp; [**Beta 0.9.1 & checksums**](https://github.com/BryanKAdams/KingdomHearts3DS/releases/tag/v0.9.1)
 
 [Install](#install) &nbsp; · &nbsp; [Controls](docs/GUIDE.md#controls) &nbsp; · &nbsp; [3D and speed](#picture-and-performance) &nbsp; · &nbsp; [Saves](docs/GUIDE.md#saving-and-loading) &nbsp; · &nbsp; [Help](docs/GUIDE.md#troubleshooting) &nbsp; · &nbsp; [Changes](CHANGELOG.md)
@@ -72,6 +74,7 @@ All four modes measured **30.0 FPS** standing still and moving in a short Awaken
 
 ## Help and feedback
 
+- [Join the Discord community](https://discord.gg/WD84X5wzyX) for testing feedback, support and development updates.
 - [Fix a startup, sound, picture or save problem](docs/GUIDE.md#troubleshooting)
 - [Check your ZIP](docs/GUIDE.md#verify-a-download) · [Read known issues](CHANGELOG.md#known-issues)
 - [Search issues](https://github.com/BryanKAdams/KingdomHearts3DS/issues) · [Report a problem](https://github.com/BryanKAdams/KingdomHearts3DS/issues/new/choose)
