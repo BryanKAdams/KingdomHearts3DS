@@ -1,6 +1,6 @@
-# Player guide · Beta 0.9.2
+# Player guide · Beta 0.9.3 (New 3DS)
 
-[Home](../README.md) · [Downloads](https://github.com/BryanKAdams/KingdomHearts3DS/releases/tag/v0.9.2) · [Testing](TESTING.md) · [Known issues](../CHANGELOG.md#known-issues)
+[Home](../README.md) · [Downloads](https://github.com/BryanKAdams/KingdomHearts3DS/releases/tag/v0.9.3) · [Testing](TESTING.md) · [Known issues](../CHANGELOG.md#known-issues)
 
 [Your disc](#your-disc-image) · [Windows](#windows-setup) · [macOS](#macos-setup) · [Linux](#linux-setup) · [Manual](#manual-installation) · [First launch](#first-launch) · [Controls](#controls) · [Display](#display-and-stereo-3d) · [Saves](#saving-and-loading) · [Help](#troubleshooting)
 
@@ -11,9 +11,9 @@ Use a **New Nintendo 3DS**, **New Nintendo 3DS XL** or **New Nintendo 2DS XL** a
 Start with an initialized FAT32 card and at least 4 GB free. If you've never used that card with your console, let the console initialize its folders before you start. Leave the `Nintendo 3DS` folder alone. Switch the console off before removing the card.
 
 > [!IMPORTANT]
-> **Updating from 0.9.0:** install 0.9.2 over it with FBI. Don't uninstall the old version first. Your ISO, saves and settings stay in `/3ds/kh1/`. You can delete the old `/cias/kh1-3ds.cia` afterwards.
+> **Updating from 0.9.0, 0.9.1 or 0.9.2:** install `kh1-3ds-0.9.3-new.cia` over it with FBI. Don't uninstall the old version first. Your ISO, saves and settings stay in `/3ds/kh1/`. You can delete older `/cias/kh1-3ds-*.cia` files afterwards.
 >
-> **If you have a 1.x test build, keep it.** The title ID is `000400000E174200`, and 0.9.2 is a lower version. Don't delete the title or its ticket, or override a downgrade warning.
+> **If you have a 1.x test build, keep it.** The title ID is `000400000E174200`, and 0.9.3 (title version `147`) is a lower version. Don't delete the title or its ticket, or override a downgrade warning.
 
 Back up any existing `/3ds/kh1/` data to your computer first, especially the entire `mc0` folder.
 
@@ -30,25 +30,25 @@ Setup checks the disc layout and executable, then compares a full-file hash duri
 
 ## Verify a download
 
-Get **one** download and [SHA256SUMS.txt](https://github.com/BryanKAdams/KingdomHearts3DS/releases/download/v0.9.2/SHA256SUMS.txt) from the [0.9.2 release](https://github.com/BryanKAdams/KingdomHearts3DS/releases/tag/v0.9.2). In a terminal opened in the download folder, run the relevant command. Use the exact filename you downloaded.
+Get **one** download and [SHA256SUMS.txt](https://github.com/BryanKAdams/KingdomHearts3DS/releases/download/v0.9.3/SHA256SUMS.txt) from the [0.9.3 release](https://github.com/BryanKAdams/KingdomHearts3DS/releases/tag/v0.9.3). In a terminal opened in the download folder, run the relevant command. Use the exact filename you downloaded.
 
 | System | Command |
 | --- | --- |
-| Windows PowerShell | `Get-FileHash .\KingdomHearts3DS-Setup-0.9.2-win64.zip -Algorithm SHA256` |
-| macOS | `shasum -a 256 KingdomHearts3DS-Setup-0.9.2-macos.zip` |
-| Linux | `sha256sum KingdomHearts3DS-Setup-0.9.2-linux-x64.tar.gz` |
+| Windows PowerShell | `Get-FileHash .\KingdomHearts3DS-Setup-0.9.3-new-win64.zip -Algorithm SHA256` |
+| macOS (manual ZIP) | `shasum -a 256 KingdomHearts3DS-0.9.3-new.zip` |
+| Linux | `sha256sum KingdomHearts3DS-Setup-0.9.3-new-linux-x64.tar.gz` |
 
 Compare all 64 characters with the line for that filename. Ignore capitalization. If they differ, stop and download a fresh copy. To check the manual ZIP, change the filename in the command.
 
 Every package contains the same CIA. Its SHA-256 is
 
 ```text
-3641d1f83b49ebec9838904e4d7523e33bba303ce7953d022d79c2265a787273
+05a2593348a0a909304955f8a5166730d9a425500e5b6e65e179a951cf3323d5
 ```
 
 ## Windows Setup
 
-1. [Download the x64 Windows ZIP](https://github.com/BryanKAdams/KingdomHearts3DS/releases/download/v0.9.2/KingdomHearts3DS-Setup-0.9.2-win64.zip). Right-click it and choose **Extract All**. Keep the entire folder together. The included runtime means you don't need a separate Python installation.
+1. [Download the x64 Windows ZIP](https://github.com/BryanKAdams/KingdomHearts3DS/releases/download/v0.9.3/KingdomHearts3DS-Setup-0.9.3-new-win64.zip). Right-click it and choose **Extract All**. Keep the entire folder together. The included runtime means you don't need a separate Python installation.
 2. Connect the card and launch **Final Mix Setup.exe**. Select **Choose ISO…** and wait while Setup reads the file. The destination filename follows the detected version.
 3. Select the SD card. If necessary, choose **Refresh** or **Browse…**. Choose the root of the drive.
 4. Choose **Review copy**. Confirm the drive, language, paths and free space. Choose **OK** only when they match your intent.
@@ -57,20 +57,13 @@ Every package contains the same CIA. Its SHA-256 is
 
 ## macOS Setup
 
-Setup includes separate Apple silicon and Intel runtimes and requires macOS 11 or newer. The 0.9.2 bundle was tested on macOS 26.6.2 on Apple silicon, both natively and with Rosetta. The app uses an ad-hoc signature, not Apple Developer ID signing or notarization.
-
-1. [Download the macOS ZIP](https://github.com/BryanKAdams/KingdomHearts3DS/releases/download/v0.9.2/KingdomHearts3DS-Setup-0.9.2-macos.zip), extract it and open **Final Mix Setup**.
-2. If macOS blocks the app, [verify the download](#verify-a-download) first. Open **System Settings → Privacy & Security** and choose **Open Anyway** for this app if offered. Do not disable Gatekeeper or global security settings.
-3. If asked to allow access to a removable volume, choose **Allow** for the SD card you want to prepare.
-4. Continue from step 2 of [Windows Setup](#windows-setup). The window is the same. Eject the card in Finder when you finish.
-
-If updating from 0.9.1, keep the ISO and saves, and install the new 0.9.2 CIA over the old title in FBI. Do not uninstall the old title. The [manual installation](#manual-installation) remains available.
+The signed macOS Setup app is omitted for 0.9.3 while macOS code-signing is unavailable. Use the [Manual installation](#manual-installation) ZIP (`KingdomHearts3DS-0.9.3-new.zip`), which contains the exact same `kh1-3ds-0.9.3-new.cia`.
 
 ## Linux Setup
 
-Setup needs a 64-bit x86 system with a desktop. That should include Steam Deck in Desktop Mode, though it hasn't been tried on one.
+Setup needs a 64-bit x86 system with a desktop. That should include Steam Deck in Desktop Mode, though it hasn't been tried on one. The 0.9.3 Linux archive pairs the updated 0.9.3 app with the 0.9.2 bundled runtime (host app self-test verified; native Linux desktop launch untested for 0.9.3).
 
-1. [Download the Linux archive](https://github.com/BryanKAdams/KingdomHearts3DS/releases/download/v0.9.2/KingdomHearts3DS-Setup-0.9.2-linux-x64.tar.gz) and extract it.
+1. [Download the Linux archive](https://github.com/BryanKAdams/KingdomHearts3DS/releases/download/v0.9.3/KingdomHearts3DS-Setup-0.9.3-new-linux-x64.tar.gz) and extract it.
 2. Open a terminal in the `Final Mix Setup` folder and run:
 
    ```text
@@ -91,7 +84,7 @@ No card reader handy? On any system, choose **Save to a folder…** in step 3 an
 
 ## Manual installation
 
-[Download the manual ZIP](https://github.com/BryanKAdams/KingdomHearts3DS/releases/download/v0.9.2/KingdomHearts3DS-0.9.2.zip), verify it and extract it. Copy `cias/kh1-3ds-0.9.2.cia` to the same path at the root of the card. Create `3ds/kh1` if needed. Copy your ISO there with the exact name for your language.
+[Download the manual ZIP](https://github.com/BryanKAdams/KingdomHearts3DS/releases/download/v0.9.3/KingdomHearts3DS-0.9.3-new.zip), verify it and extract it. Copy `cias/kh1-3ds-0.9.3-new.cia` to the same path at the root of the card. Create `3ds/kh1` if needed. Copy your ISO there with the exact name for your language.
 
 ```text
 SD card
@@ -100,7 +93,7 @@ SD card
 │       └── kh1.iso           Japanese
 │           or kh1-en.iso     supported English translation
 └── cias
-    └── kh1-3ds-0.9.2.cia
+    └── kh1-3ds-0.9.3-new.cia
 ```
 
 Show filename extensions so you don't end up with `kh1.iso.iso`. Avoid an extra folder between the root and `3ds` or `cias`. Stop if either target already has a different file. Compare the original and copied ISO hashes with the commands above, then safely eject the card.
@@ -108,8 +101,8 @@ Show filename extensions so you don't end up with `kh1.iso.iso`. Avoid an extra 
 ## First launch
 
 1. Put the card back into the powered-off console, power on and open **FBI**.
-2. Select **SD → cias → kh1-3ds-0.9.2.cia → Install CIA**. Confirm the title ID above. FBI may say the title is already installed when you update from 0.9.0 or 0.9.1. Continue in that case. Stop if you have a 1.x build.
-3. Return to the HOME Menu. Look for the key medallion and **KINGDOM HEARTS FINAL MIX**, credited to **BryanKAdamsTV**. Launch it and leave the ISO on the card.
+2. Select **SD → cias → kh1-3ds-0.9.3-new.cia → Install CIA**. Confirm the title ID above (`000400000E174200`). FBI may say the title is already installed when you update from 0.9.0, 0.9.1 or 0.9.2. Continue in that case. Stop if you have a 1.x build.
+3. Return to the HOME Menu. Look for the key medallion and **KINGDOM HEARTS FINAL MIX**, credited to **BryanKAdamsTV** (the 0.9.3 banner is silent). Launch it and leave the ISO on the card.
 4. Allow time for startup. You can hold **Start** while the three logos are playing to advance them faster. Release Start before the title screen. It doesn't skip reading the disc or checking save data.
 
 <p align="center"><img src="images/home.png" alt="The port's HOME Menu artwork with its silver key and blue medallion" width="320"></p>
@@ -129,10 +122,12 @@ Final Mix native button prompts show the physical 3DS control for the currently 
 | Y | Square □ |
 | L / R | L1 / R1 |
 | ZL / ZR | L2 / R2 |
-| Start | Pause or skip a skippable movie |
+| Start | Pause, skip a skippable movie, or open **Continue / Skip** during eligible in-engine cutscenes |
 | Start + Select | Request a normal exit once card activity finishes |
 
 **Battle** shows contextual commands, Magic, items, lock-on and camera recentering. Some controls are unavailable in menus or before the corresponding action unlocks. **HUD INACTIVE** can be normal while the game is showing a menu.
+
+In 0.9.3 you can choose a **bottom-screen theme**: **World HUD**, **World Journal** or **Jiminy's Journal**.
 
 In **Options → Buttons**, tap two buttons to swap their assignments. **Reset Keys** restores the defaults. **Options → Snd / Cam** controls volume, mono or stereo sound, C Stick speed and axis inversion. Close normally to store changes.
 
@@ -140,16 +135,19 @@ In **Options → Buttons**, tap two buttons to swap their assignments. **Reset K
 
 Use **Options → Display** on the touch screen. The row marked **LIVE** is the active display mode. Choose a flat mode while playing. The physical 3D slider controls stereo automatically. Tap **SHOW FPS** to toggle the counter.
 
+Use **Options → Screen → Aspect** to switch between true **4:3 pillarbox** and expanded **5:3 native aspect** (takes effect on next launch). Neither stretches the image; the command menu stays anchored left and HP/MP stays anchored right. Aspect and display resolution are independent.
+
 | Mode | How it draws |
 | --- | --- |
 | Standard | 400 × 240. Start here when investigating a problem. |
 | Wide | 800 × 240. Extra horizontal samples in 2D. |
-| Smooth | 800 × 480. Draws at a higher resolution and scales down to the screen. |
+| Quality | 800 × 480. Draws at a higher resolution and scales down to the screen. |
+| Adaptive | Adjusts internal resolution dynamically under load. |
 | Stereo 3D | Two 400 × 240 views. The slider controls depth in the world while the interface stays flat. |
 
 ### 60 FPS
 
-Tap **30 FPS** on the Display page to switch to **60 FPS**. Tap it again to go back. No restart is needed. It applies while you control Sora. Cutscenes, menus and movies keep their own timing. This option is experimental and has only been tested in an emulator. Start with **Standard**, and return to 30 if movement feels uneven.
+Tap **30 FPS** on the Display page to switch to **60 FPS**. Tap it again to go back. No restart is needed. It applies while you control Sora. Cutscenes, menus and movies keep their own timing. On a physical New 3DS QA build running the SDK 0.3.0 native renderer, 60 FPS unlock measured **45.16 / 42.65 FPS** in **Standard (400 × 240)** and **33.99 / 31.94 FPS** in **Quality (800 × 480)**. Start with **Standard**, and return to 30 if movement feels uneven.
 
 ### Using 3D
 
@@ -191,4 +189,4 @@ Search [open issues](https://github.com/BryanKAdams/KingdomHearts3DS/issues) and
 
 Reports are public. Keep ISOs, patches, keys, saves, CIAs and personal details private. If a maintainer asks about `/3ds/kh1/boot.log`, share only the relevant redacted lines. Never post a complete card dump.
 
-[Back to the release page](https://github.com/BryanKAdams/KingdomHearts3DS/releases/tag/v0.9.2)
+[Back to the release page](https://github.com/BryanKAdams/KingdomHearts3DS/releases/tag/v0.9.3)

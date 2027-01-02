@@ -1,6 +1,6 @@
 # Third-party notices
 
-The player reads the game from the owner's disc image. No Sony, Disney or Square Enix disc content, English patch, save data or DSP dump is distributed with these packages. The port supplies its own HOME Menu medallion and chime.
+The player reads the game from the owner's disc image. No Sony, Disney or Square Enix disc content, English patch, save data or DSP dump is distributed with these packages. The port supplies its own HOME Menu medallion and a silent PCM16 banner (no music or chime).
 
 ## Port and runtime
 
@@ -14,7 +14,7 @@ The player reads the game from the owner's disc image. No Sony, Disney or Square
 | [OpenDSP](https://github.com/Cellenseres/OpenDSP) | Audio firmware fallback by Cellenseres, revision `781c8a3bf22f3d661b304f309526fb19120caf80` | [BSD 2-Clause](LICENSES/OpenDSP.txt) and [minimp3 notice and CC0 terms](LICENSES/minimp3.txt) |
 | [pycgfx](https://github.com/skyfloogle/pycgfx) | HOME Menu conversion tool by Floogle, revision `6c2e0cd53a5f4c3265b9aa9a1f30806f8291116e` | [MIT](LICENSES/pycgfx.txt) |
 
-Bryan Adams (BryanKAdamsTV) maintains the New Nintendo 3DS adaptation and the native graphics and audio modules used from his 3DS SDK 0.2.0.
+Bryan Adams (BryanKAdamsTV) maintains the New Nintendo 3DS adaptation and the native graphics and audio modules used from his 3DS SDK 0.3.0.
 
 ### Compiler runtime
 

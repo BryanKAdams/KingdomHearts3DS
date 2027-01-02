@@ -1,5 +1,38 @@
 # What the beta has passed
 
+## 0.9.3 release evidence (New 3DS)
+
+[Beta 0.9.3 downloads](https://github.com/BryanKAdams/KingdomHearts3DS/releases/tag/v0.9.3) · [Player guide](GUIDE.md) · [Known issues](../CHANGELOG.md#known-issues)
+
+**Candidate CIA:** `/cias/kh1-3ds-0.9.3-new.cia` (`2,912,704` bytes, SHA-256 `05a2593348a0a909304955f8a5166730d9a425500e5b6e65e179a951cf3323d5`, title ID `000400000E174200`, title version `147`, New 3DS `178 MiB` mode 7, `804 MHz`, L2 cache, silent HOME banner, zero RomFS/plain).
+
+### Real New 3DS hardware QA (SDK 0.3.0 native renderer)
+
+Measured on a physical New 3DS (English Final Mix) running the same SDK `0.3.0` native renderer (`KH093-QA`), with **60 FPS unlock** enabled:
+
+| Mode | Scene | Avg FPS | Min / Max FPS | Game speed | Drops / Underruns |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Standard (`400 × 240`) | Tidus (`3700, -201, -20`) | 45.16 | 43.93 / 46.32 | 99.99% | 0 / 0 |
+| Standard (`400 × 240`) | Second (`4165, -201, -316`) | 42.65 | 41.55 / 43.80 | 99.98% | 0 / 0 |
+| Quality (`800 × 480`) | Tidus | 33.99 | 33.03 min | — | 0 / 0 |
+| Quality (`800 × 480`) | Second | 31.94 | 30.99 min | — | 0 / 0 |
+
+Both Standard runs kept `12.25 MiB` linear heap free. Hardware QA also checked 6/6 Gummi stops.
+
+### Azahar verification on exact ordinary 0.9.3 CIA (`05a25933…`)
+
+- **Aspect & Shop Load:** cold options touch Legacy → 5:3 → 4:3, Shop Load from game-created save, movement and clean exit; card and prefs preserved.
+- **Native Gummi flight → field:** cold true 5:3 Load (Aladdin House) → world map → native flight → Agrabah field, clean exit (`3,776` frames, `57,832` draws, `0` renderer/audio faults).
+- **Native Gummi garage / editor:** `4,967` frames, corrected blueprint and centered 320 px editor, `0` faults.
+- **Guarded cutscene skip (private wrapper `E179900`):** natural Darkside skip achieved 7/7 phase parity against JP1 (`4,064` native frames, `0` GPU/audio faults, drops or underruns).
+
+### Release packaging & boundaries
+
+- Windows x64 Setup (`Final Mix Setup.exe`, rebuilt with the `0.9.3` icon) passed `--self-test` and synthetic transfer verification (exact `05a25933…` CIA copy/readback, repeat skip `0` bytes, `mc0` / `mc0-us` / `options.bin` sentinels untouched).
+- Linux x64 Setup pairs the `0.9.2` bundled runtime with the updated `0.9.3` app; host Python app `--self-test` passed. Native Linux desktop launch was not re-tested for `0.9.3`.
+- Signed macOS Setup is omitted for `0.9.3`; macOS users should use `KingdomHearts3DS-0.9.3-new.zip`.
+- **Not yet verified:** hands-on full physical console playthrough of the exact ordinary `05a25933…` CIA to the credits, combined Gummi ship edit/save/re-open → flight → field, and Old 3DS / 3DS XL / 2DS support (not supported in `0.9.3`).
+
 ## 0.9.2 release evidence
 
 SDK 0.2.0 native emulator diagnostic: 6,800 guest frames, seven live display transitions, 150 stereo eye pairs, 2,927 shadow composites, 4,901 PICA frames with no drops or failures. A separate 9,500-frame New Game tutorial showed the new B badge in the original jump prompt; 6,251 PICA frames, no drops/failures. A 14,500-frame remap diagnostic then showed Y for the same jump prompt after a B/Y swap, plus A target mapping. It submitted 8,751 PICA frames without drops or failures. Windows packaged self-test and synthetic exact CIA transfer passed. Linux packaged native launcher self-test and synthetic exact CIA transfer passed. macOS 0.9.2 ad-hoc signature verified with strict deep codesign, and the bundled launcher self-test and synthetic exact CIA transfer passed on macOS 26.6.2 in both ARM64 native and x86-64 Rosetta modes. Native GUI preview exited successfully. The synthetic folder tests retained the prior CIA and save markers, reproduced the fixture ISO and the exact stock CIA, and a repeated install required zero bytes and preserved file modification times. No real game disc, SD card, or 3DS console was used for these macOS checks; physical Intel Mac runtime, older macOS versions, and 3DS hardware certification remain open. 0.9.1 results below are historical and not automatically inherited as equivalent runtime proof.

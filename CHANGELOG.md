@@ -1,5 +1,27 @@
 # Release notes
 
+## [0.9.3 beta](https://github.com/BryanKAdams/KingdomHearts3DS/releases/tag/v0.9.3)
+
+New Nintendo 3DS family only (`178 MiB` mode). Install `/cias/kh1-3ds-0.9.3-new.cia` over `0.9.0`, `0.9.1` or `0.9.2`. Your ISO and `/3ds/kh1/mc0/` saves stay in place.
+
+### Added and changed
+
+- **Native SDK 0.3.0 renderer & Gummi Ship.** Full native ARM11/PICA200 rendering including Gummi world map, garage, editor and flight (zero PS2 GS software translator), plus static cutout and shared ground mipmaps.
+- **Bottom-screen themes.** Switch between **World HUD**, **World Journal** and **Jiminy's Journal**.
+- **Native aspect ratio.** Choose true **4:3 pillarbox** or expanded **5:3 native aspect** under **Options → Screen → Aspect** (takes effect on next launch). HUD elements anchor cleanly (command menu left, HP/MP right) with no stretching.
+- **Guarded cutscene skip.** Press **Start** during eligible in-engine cutscenes to choose **Continue / Skip**. Unsafe scenes continue naturally and interactive choices remain protected.
+- **Display modes.** **Quality** and **Adaptive** modes alongside **Standard**, **Wide** and physical-slider **Stereo 3D**; aspect and resolution are independent.
+- **Silent HOME banner & polish.** Silent 32 kHz mono PCM16 HOME Menu banner (no chime/music), plus startup diagnostics, pause menu, character fade and title movie transition improvements.
+- **New-class CIA naming.** Versioned `/cias/kh1-3ds-0.9.3-new.cia` (title ID `000400000E174200`, title version `147`). All archives include the full third-party notices and GCC Runtime Library Exception 3.1.
+
+### Known issues
+
+- **New 3DS / New 3DS XL / New 2DS XL only.** Original 3DS, 3DS XL and 2DS are unsupported in `0.9.3` (separate Old 3DS work remains pending full-game 96 MiB fit).
+- Real New 3DS hardware QA running the SDK `0.3.0` native renderer measured **45.16 / 42.65 FPS** (Standard `400 × 240`, 60-cap) and **33.99 / 31.94 FPS** (Quality `800 × 480`, 60-cap) with `0` frame drops and `0` audio underruns, plus 6/6 Gummi stops. The exact ordinary `0.9.3` CIA (`05a25933…`) was verified in Azahar (cold aspect toggles, Shop save load/movement, Gummi flight → Agrabah field `3,776` frames, garage/editor `4,967` frames, and private-wrapper natural Darkside skip 7/7 phase parity `4,064` frames), and has **not** yet had a full hands-on physical console playthrough.
+- Cutscene skip is guarded to eligible in-engine scenes; movies are separate and scenes that cannot safely skip continue naturally.
+- macOS Setup app is omitted for `0.9.3` while macOS signing is unavailable; macOS users should use `KingdomHearts3DS-0.9.3-new.zip` for manual installation. Linux x64 Setup reuses the `0.9.2` bundled runtime with the updated `0.9.3` app (host app self-test verified; native Linux desktop launch untested for `0.9.3`).
+- Do not downgrade a private `1.x` test build. Original US KH1 (`SLUS_203.70`) remains unsupported.
+
 ## 0.9.2 beta
 
 - Live Standard, Wide and Smooth switching; the physical 3D slider selects stereo and restores the previous flat mode when lowered.
